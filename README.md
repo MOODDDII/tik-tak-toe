@@ -1,16 +1,45 @@
-# React + Vite
+# ❌⭕ Tic-Tac-Toe
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A classic Tic-Tac-Toe game built with React + Vite. Two players take turns marking cells with X and O — first to line up three in a row, column, or diagonal wins.
 
-Currently, two official plugins are available:
+## Demo
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Once deployed on GitHub Pages: `https://mooddii.github.io/tik-tak-toe/`
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- [React](https://react.dev/) 19
+- [Vite](https://vitejs.dev/) — build tool and dev server
+- [ESLint](https://eslint.org/) — linting
 
-## Expanding the ESLint configuration
+## Getting Started
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```bash
+git clone https://github.com/MOODDDII/tik-tak-toe.git
+cd tik-tak-toe
+npm install
+npm run dev
+```
+
+The app will be available at `http://localhost:5173`.
+
+## Build for Production
+
+```bash
+npm run build
+```
+
+The production-ready files will be output to the `dist/` folder.
+
+## How It Works
+
+- The board is a 9-cell array (`board`) stored in React state, initially filled with `null`.
+- `xo` state tracks whose turn it is, alternating between `"x"` and `"o"` after every move.
+- `doMove(index)` fills the clicked cell with the current player's mark, unless the cell is already taken or the game already has a winner.
+- `getWinner(board)` checks all 8 possible winning lines (3 rows, 3 columns, 2 diagonals) and returns the winning mark and the winning cell positions.
+- Winning cells are highlighted with the `winner` CSS class.
+- The **Reset** button clears the board back to its initial empty state.
+
+## License
+
+MIT
